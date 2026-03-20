@@ -936,3 +936,43 @@ function verificarCasoIntegrado() {
   resultado += `<br><strong>Resumen:</strong> Resolviste correctamente ${aciertos} de 3 casos.`;
   document.getElementById('resultadoCasoIntegrado').innerHTML = resultado;
 }
+
+/* ---------------- Ejercicio Unidad 1 ---------------- */
+function ejercicioCalculo() {
+  const contenido = document.getElementById('contenido');
+  contenido.innerHTML = `
+    <h3>Ejercicio: Calcular Patrimonio Neto</h3>
+    <p>Una empresa presenta los siguientes valores:</p>
+    <ul>
+      <li>Caja: $20.000</li>
+      <li>Mercaderías: $35.000</li>
+      <li>Maquinaria: $65.000</li>
+      <li>Deudas con proveedores: $30.000</li>
+      <li>Préstamo bancario: $25.000</li>
+    </ul>
+    <p>Calcula el Patrimonio Neto (Activo - Pasivo).</p>
+    <input type="number" id="respuestaPN" placeholder="Ingresa el valor">
+    <button onclick="verificarCalculo()">Verificar</button>
+    <p id="resultadoPN"></p>
+    <br><button onclick="mostrarUnidad('contabilidad','unidad1')">⬅ Volver a preguntas</button>
+  `;
+}
+
+function verificarCalculo() {
+  // Activos: Caja + Mercaderías + Maquinaria
+  const activos = 20000 + 35000 + 65000; // = 120000
+  // Pasivos: Deudas + Préstamo
+  const pasivos = 30000 + 25000; // = 55000
+  const patrimonioNeto = activos - pasivos; // = 65000
+
+  const respuesta = document.getElementById('respuestaPN').value;
+  const resultado = document.getElementById('resultadoPN');
+
+  if (parseInt(respuesta) === patrimonioNeto) {
+    resultado.innerHTML = `✅ Correcto. El Patrimonio Neto es $${patrimonioNeto}. (Activos $${activos} - Pasivos $${pasivos})`;
+    resultado.style.color = "green";
+  } else {
+    resultado.innerHTML = `❌ Incorrecto. El Patrimonio Neto correcto es $${patrimonioNeto}. (Activos $${activos} - Pasivos $${pasivos})`;
+    resultado.style.color = "red";
+  }
+}
